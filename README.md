@@ -1,6 +1,6 @@
 # k-text-gap
 
-K0035 · 光标缓冲 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0035 · 光标缓冲 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 定容光标间隙缓冲，支持向左/向右平移间隙并在光标处插入或退格删除，保持逻辑字符序列在任意光标移动下完全不变。
 
@@ -11,7 +11,7 @@ K0035 · 光标缓冲 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import text_gap;`：
 
 ```sh
-k add kense-labs/k-text-gap --version "^0.1.0"
+k add kense-labs/k-text-gap --version "^0.1.1"
 k lock
 k audit
 ```
