@@ -21,5 +21,13 @@ fn main() {
     var out2: u8[>..] = [];
     text_gap::to_bytes(g, out2);
     assert(out2[..] == "abc");
+
+    // 04: invalid buffer state & gap buffer full
+    var bad_g = text_gap::GapBuf { cap: 0, gap_start: 0, gap_end: 0, .. };
+    assert(text_gap::move_gap(bad_g, 0) == 1);
+    var full_g = text_gap::GapBuf { cap: 4, gap_start: 0, gap_end: 4, .. };
+    let rc_full = text_gap::insert_bytes(full_g, "12345");
+    assert(rc_full == 2 && text_gap::gap_diagnostic(rc_full) == "gap buffer full");
+    assert(text_gap::gap_diagnostic(0) == "ok");
     print("E2E OK");
 }
