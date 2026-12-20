@@ -1,6 +1,6 @@
 namespace text_gap;
 import std;
-import .internal.core;
+import .internal.text_gap_core;
 
 struct GapBuf {
     cap:       i64    = 64,
@@ -28,9 +28,9 @@ fn move_gap(g: GapBuf&, pos: i64) -> i64 {
         return 1;
     }
     if pos < g.gap_start {
-        core::shift_left(g.buf, g.gap_start, g.gap_end, pos);
+        text_gap_core::shift_left(g.buf, g.gap_start, g.gap_end, pos);
     } else if pos > g.gap_start {
-        core::shift_right(g.buf, g.gap_start, g.gap_end, pos);
+        text_gap_core::shift_right(g.buf, g.gap_start, g.gap_end, pos);
     }
     return 0;
 }

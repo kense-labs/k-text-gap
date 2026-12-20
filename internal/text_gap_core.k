@@ -1,4 +1,4 @@
-namespace core;
+namespace text_gap_core;
 import std;
 
 fn shift_left(buf: u8[64]&, gap_start: i64&, gap_end: i64&, target: i64) {
