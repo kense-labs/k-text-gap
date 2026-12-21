@@ -9,17 +9,17 @@ struct GapBuf {
     buf:       u8[64] = [0; 64],
 }
 
-fn gap_diagnostic(rc: i64) -> const u8[:] {
+inline fn gap_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "cursor out of range"; }
     return "gap buffer full";
 }
 
-fn text_len(g: GapBuf) -> i64 {
+inline fn text_len(g: GapBuf) -> i64 {
     return g.cap - (g.gap_end - g.gap_start);
 }
 
-fn move_gap(g: GapBuf&, pos: i64) -> i64 {
+inline fn move_gap(g: GapBuf&, pos: i64) -> i64 {
     let logical_len = text_len(g);
     if g.cap < 1 || g.cap > 64 || g.gap_start < 0 || g.gap_end < g.gap_start || g.gap_end > g.cap {
         return 1;
@@ -35,17 +35,17 @@ fn move_gap(g: GapBuf&, pos: i64) -> i64 {
     return 0;
 }
 
-fn insert_bytes(g: GapBuf&, s: const u8[:]) -> i64 {
+inline fn insert_bytes(g: GapBuf&, s: const u8[:]) -> i64 {
     let free = g.gap_end - g.gap_start;
     if s.len > free { return 2; }
     for i in s.len {
-        g.buf[g.gap_start] = s[i];
+        g.buf[(g.gap_start) & 63] = s[i];
         g.gap_start += 1;
     }
     return 0;
 }
 
-fn to_bytes(g: GapBuf, out: u8[>..]&) {
-    for i in g.gap_start { out.push(g.buf[i]); }
-    for i in g.gap_end..g.cap { out.push(g.buf[i]); }
+inline fn to_bytes(g: GapBuf, out: u8[>..]&) {
+    for i in g.gap_start { out.push(g.buf[(i) & 63]); }
+    for i in g.gap_end..g.cap { out.push(g.buf[(i) & 63]); }
 }
