@@ -29,5 +29,15 @@ fn main() {
     let rc_full = text_gap::insert_bytes(full_g, "12345");
     assert(rc_full == 2 && text_gap::gap_diagnostic(rc_full) == "gap buffer full");
     assert(text_gap::gap_diagnostic(0) == "ok");
+    var g2 = text_gap::GapBuf { cap: 16, gap_start: 0, gap_end: 16, .. };
+    assert(text_gap::insert_bytes(g2, "abcdef") == 0);
+    assert(text_gap::move_gap(g2, 3) == 0 && text_gap::cursor_pos(g2) == 3 && text_gap::free_space(g2) == 10);
+    assert(text_gap::byte_at(g2, 2) == 99 && text_gap::byte_at(g2, 3) == 100 && text_gap::byte_at(g2, 6) == -1);
+    assert(text_gap::delete_before(g2, 1) == 0 && text_gap::delete_after(g2, 2) == 0);
+    var out3: u8[>..] = [];
+    text_gap::to_bytes(g2, out3);
+    assert(out3[..] == "abf" && text_gap::text_len(g2) == 3);
+    text_gap::clear_gap(g2);
+    assert(text_gap::text_len(g2) == 0 && text_gap::free_space(g2) == 16);
     print("E2E OK");
 }
