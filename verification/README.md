@@ -1,19 +1,19 @@
 # 有限域契约验证
 
-- 实现提交 `5ea69fe931b947163e06cc5550dcd19ce49f1e7a`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `2db887e670c31448b32d9bd3c12d523c1e2db531`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为定容光标间隙缓冲，支持向左/向右平移间隙并在光标处插入或退格删除，保持逻辑字符序列在任意光标移动下完全不变。
-- [独立判据及枚举](model.k) 生成 63 个观察值，期望为真的有 49 个，为假的有 14 个。
+- [独立判据及枚举](model.k) 生成 65 个观察值，期望为真的有 51 个，为假的有 14 个。
 - 输入边界为初始 6 字节文本与不同间隙起点下，目标光标位置 -1..7 的全组合，核对边界校验、间隙位置与逻辑文本不变式。
-- 契约文件 SHA-256 为 `1c358bea56810118b07dfa333eaff15d346d932f21f34f43026261744e1206fd`。
+- 契约文件 SHA-256 为 `fec1737dc292dd98ed537058eb77c20df4fd4db12a03c3c8a35bfa1e09e5c4f5`。
 
 ## 结果
 
 ```text
-states: 125 generated, 63 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=62 Evaluate=62
+states: 129 generated, 65 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=64 Evaluate=64
 VERDICT: PASS
-states: 127 generated, 64 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=63 Evaluate=63
+states: 131 generated, 66 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=65 Evaluate=65
 VERDICT: PASS
 ```
 
